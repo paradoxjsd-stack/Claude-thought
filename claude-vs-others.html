@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Why Claude Stands Apart</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0f0e11;
+    --cream: #f5f0e8;
+    --gold: #c9a84c;
+    --rust: #b84a2e;
+    --sage: #3d6b52;
+    --pale: #ede8df;
+    --card-bg: #faf7f2;
+  }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ---- HERO ---- */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 24px;
+    background: var(--ink);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 80%, rgba(201,168,76,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 80% 20%, rgba(61,107,82,0.15) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.2s;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    color: var(--cream);
+    line-height: 1.1;
+    max-width: 780px;
+    opacity: 0;
+    animation: fadeUp 0.9s ease forwards 0.45s;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    margin-top: 24px;
+    font-size: 1.1rem;
+    color: rgba(245,240,232,0.6);
+    max-width: 520px;
+    opacity: 0;
+    animation: fadeUp 0.9s ease forwards 0.7s;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    animation: fadeUp 1s ease forwards 1.2s;
+  }
+  .scroll-hint span { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: rgba(245,240,232,0.4); }
+  .scroll-arrow {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, rgba(201,168,76,0.8), transparent);
+    animation: pulse-line 2s ease-in-out infinite;
+  }
+
+  /* ---- SECTION ---- */
+  .section {
+    padding: 80px 24px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .section-tag {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 12px;
+    opacity: 0;
+    transition: opacity 0.7s ease, transform 0.7s ease;
+    transform: translateY(20px);
+  }
+
+  .section-tag.visible { opacity: 1; transform: none; }
+
+  .section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4.5vw, 3.2rem);
+    line-height: 1.2;
+    color: var(--ink);
+    margin-bottom: 16px;
+    opacity: 0;
+    transition: opacity 0.7s ease 0.15s, transform 0.7s ease 0.15s;
+    transform: translateY(20px);
+  }
+  .section h2.visible { opacity: 1; transform: none; }
+
+  .section-intro {
+    font-size: 1.05rem;
+    color: #555;
+    max-width: 620px;
+    margin-bottom: 48px;
+    opacity: 0;
+    transition: opacity 0.7s ease 0.25s, transform 0.7s ease 0.25s;
+    transform: translateY(20px);
+  }
+  .section-intro.visible { opacity: 1; transform: none; }
+
+  /* ---- CARDS ---- */
+  .cards {
+    display: grid;
+    gap: 20px;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid rgba(15,14,17,0.09);
+    border-radius: 4px;
+    padding: 32px 36px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  .card.visible { opacity: 1; transform: none; }
+  .card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 40px rgba(15,14,17,0.1);
+    border-color: var(--gold);
+  }
+
+  .card-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    color: rgba(201,168,76,0.15);
+    position: absolute;
+    top: 16px; right: 24px;
+    line-height: 1;
+    font-weight: 700;
+  }
+
+  .card-icon { font-size: 1.8rem; margin-bottom: 14px; }
+  .card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    margin-bottom: 10px;
+    color: var(--ink);
+  }
+  .card p { font-size: 0.95rem; color: #444; line-height: 1.8; }
+
+  .card-example {
+    margin-top: 18px;
+    padding: 16px 20px;
+    background: var(--pale);
+    border-left: 3px solid var(--gold);
+    border-radius: 2px;
+    font-size: 0.88rem;
+    color: #333;
+    font-style: italic;
+    display: none;
+    animation: fadeIn 0.4s ease;
+  }
+  .card.open .card-example { display: block; }
+  .card-example strong { font-style: normal; color: var(--sage); font-weight: 500; }
+
+  .card-toggle {
+    margin-top: 14px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .card-toggle::after {
+    content: '↓';
+    transition: transform 0.3s ease;
+  }
+  .card.open .card-toggle::after { transform: rotate(180deg); }
+
+  /* ---- DIVIDER ---- */
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(201,168,76,0.4), transparent);
+    margin: 0 24px;
+  }
+
+  /* ---- COMPARISON TABLE ---- */
+  .comparison-wrap {
+    background: var(--ink);
+    padding: 80px 24px;
+    color: var(--cream);
+  }
+
+  .comparison-wrap .section { color: var(--cream); }
+  .comparison-wrap .section-tag { color: var(--gold); }
+  .comparison-wrap .section h2 { color: var(--cream); }
+  .comparison-wrap .section-intro { color: rgba(245,240,232,0.55); }
+
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    opacity: 0;
+    transition: opacity 0.8s ease 0.3s, transform 0.8s ease 0.3s;
+    transform: translateY(20px);
+  }
+  .compare-table.visible { opacity: 1; transform: none; }
+
+  .compare-table th {
+    padding: 14px 18px;
+    text-align: left;
+    font-weight: 500;
+    font-size: 0.78rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-bottom: 1px solid rgba(245,240,232,0.12);
+  }
+  .compare-table th:first-child { color: rgba(245,240,232,0.5); }
+  .compare-table th.claude-col { color: var(--gold); }
+
+  .compare-table td {
+    padding: 16px 18px;
+    border-bottom: 1px solid rgba(245,240,232,0.06);
+    vertical-align: middle;
+  }
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table td:first-child {
+    font-weight: 500;
+    color: rgba(245,240,232,0.8);
+    font-size: 0.88rem;
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 2px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+  .tag.yes { background: rgba(61,107,82,0.3); color: #7bc49a; }
+  .tag.no { background: rgba(184,74,46,0.2); color: #e07a62; }
+  .tag.partial { background: rgba(201,168,76,0.15); color: var(--gold); }
+
+  /* ---- CLOSING ---- */
+  .closing {
+    text-align: center;
+    padding: 100px 24px;
+    background: var(--sage);
+    position: relative;
+    overflow: hidden;
+  }
+  .closing::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 100%, rgba(201,168,76,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .closing h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    color: var(--cream);
+    margin-bottom: 20px;
+  }
+  .closing p {
+    font-size: 1.05rem;
+    color: rgba(245,240,232,0.7);
+    max-width: 540px;
+    margin: 0 auto 36px;
+  }
+  .closing-badge {
+    display: inline-block;
+    padding: 14px 36px;
+    border: 1px solid rgba(201,168,76,0.6);
+    color: var(--gold);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-radius: 2px;
+  }
+
+  /* ---- ANIMATIONS ---- */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: none; }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes pulse-line {
+    0%, 100% { opacity: 0.3; }
+    50%       { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-label">A Clear-Eyed Look</p>
+  <h1>Why <em>Claude</em> Stands Apart from Every Other AI</h1>
+  <p class="hero-sub">Real differences. Plain language. Actual examples — not just marketing talk.</p>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- STRENGTHS SECTION -->
+<div class="section">
+  <p class="section-tag anim">What Makes Claude Different</p>
+  <h2 class="anim">Six Honest Advantages</h2>
+  <p class="section-intro anim">Click each card to see a real-world example you can relate to.</p>
+
+  <div class="cards">
+
+    <div class="card anim" onclick="toggleCard(this)" style="transition-delay:0.05s">
+      <div class="card-num">01</div>
+      <div class="card-icon">🧠</div>
+      <h3>Deep, Nuanced Reasoning</h3>
+      <p>Claude doesn't just pattern-match words — it thinks through problems layer by layer, catches contradictions, and reasons carefully before answering.</p>
+      <div class="card-example">
+        <strong>Example:</strong> You ask, "Should I take this job offer?" Most AIs list pros and cons robotically. Claude will ask about your values, notice if your question reveals hidden concerns ("I'm worried about leaving my team"), and reason through the trade-offs in a way that actually helps you decide — not just inform you.
+      </div>
+      <span class="card-toggle">See Example</span>
+    </div>
+
+    <div class="card anim" onclick="toggleCard(this)" style="transition-delay:0.1s">
+      <div class="card-num">02</div>
+      <div class="card-icon">📜</div>
+      <h3>Unusually Long Context Window</h3>
+      <p>Claude can read and understand very long documents — entire contracts, research papers, or codebases — without forgetting what it read at the beginning.</p>
+      <div class="card-example">
+        <strong>Example:</strong> You upload a 200-page business report and ask, "What's the biggest risk buried in this document?" Claude reads all 200 pages, finds the one paragraph on page 143 that hints at a cash-flow problem, and explains it to you clearly. Many other AIs would either refuse the file or miss the detail entirely.
+      </div>
+      <span class="card-toggle">See Example</span>
+    </div>
+
+    <div class="card anim" onclick="toggleCard(this)" style="transition-delay:0.15s">
+      <div class="card-num">03</div>
+      <div class="card-icon">🎯</div>
+      <h3>Follows Instructions Precisely</h3>
+      <p>If you say "write this in exactly 3 bullet points, no intro, no outro" — Claude does exactly that. It doesn't add fluff or ignore half your constraints.</p>
+      <div class="card-example">
+        <strong>Example:</strong> A data analyst says: "Summarise this report in plain language for a non-technical village health worker. No jargon, max 4 sentences." Claude delivers exactly that. Other AIs often smuggle in technical language or add unnecessary paragraphs because they're optimising to sound thorough rather than to obey you.
+      </div>
+      <span class="card-toggle">See Example</span>
+    </div>
+
+    <div class="card anim" onclick="toggleCard(this)" style="transition-delay:0.2s">
+      <div class="card-num">04</div>
+      <div class="card-icon">🤝</div>
+      <h3>Genuinely Honest, Not Just Agreeable</h3>
+      <p>Claude will respectfully tell you when your idea has a flaw — instead of just agreeing with you to make you feel good. This is rare in AI, and valuable.</p>
+      <div class="card-example">
+        <strong>Example:</strong> You share a business plan and ask Claude to review it. Claude praises what's strong — but also says, "Your revenue projections assume 80% customer retention; that's optimistic for a new brand. Here's why it matters and how to adjust it." Most AIs say "Great plan! Here are some minor things to consider." Claude tells you the truth kindly.
+      </div>
+      <span class="card-toggle">See Example</span>
+    </div>
+
+    <div class="card anim" onclick="toggleCard(this)" style="transition-delay:0.25s">
+      <div class="card-num">05</div>
+      <div class="card-icon">⚖️</div>
+      <h3>Strong Ethical Backbone</h3>
+      <p>Claude is built from the ground up with safety and ethics as a core feature — not an afterthought. It won't help with harmful tasks, but it also doesn't over-refuse and treat every user like a suspect.</p>
+      <div class="card-example">
+        <strong>Example:</strong> A nurse asks Claude about medication overdose thresholds — a completely legitimate clinical question. Claude answers helpfully and professionally. Meanwhile, some AIs refuse the same question to anyone because it sounds "dangerous." Claude reads context and treats professionals like professionals.
+      </div>
+      <span class="card-toggle">See Example</span>
+    </div>
+
+    <div class="card anim" onclick="toggleCard(this)" style="transition-delay:0.3s">
+      <div class="card-num">06</div>
+      <div class="card-icon">✍️</div>
+      <h3>Exceptional Writing Quality</h3>
+      <p>Claude produces writing that sounds human — with rhythm, appropriate tone, and real voice. Whether it's a formal report or a casual message, it fits the context.</p>
+      <div class="card-example">
+        <strong>Example:</strong> You ask Claude to write a fundraising appeal for a community nutrition project in Borno State. Claude doesn't produce bland charity boilerplate. It writes something vivid, emotionally resonant, and persuasive — that actually sounds like it was written by someone who cares. That's a meaningful difference when the quality of words can unlock funding.
+      </div>
+      <span class="card-toggle">See Example</span>
+    </div>
+
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- COMPARISON TABLE -->
+<div class="comparison-wrap">
+  <div class="section">
+    <p class="section-tag anim" style="color:var(--gold)">Side-by-Side</p>
+    <h2 class="anim" style="color:var(--cream)">Claude vs. The Rest</h2>
+    <p class="section-intro anim">A fair, honest comparison on the things that matter most.</p>
+
+    <table class="compare-table anim">
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th class="claude-col">Claude</th>
+          <th>GPT-4o</th>
+          <th>Gemini</th>
+          <th>Others</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Long-document understanding</td>
+          <td><span class="tag yes">Excellent</span></td>
+          <td><span class="tag yes">Good</span></td>
+          <td><span class="tag yes">Good</span></td>
+          <td><span class="tag no">Limited</span></td>
+        </tr>
+        <tr>
+          <td>Honest pushback when you're wrong</td>
+          <td><span class="tag yes">Strong</span></td>
+          <td><span class="tag partial">Moderate</span></td>
+          <td><span class="tag partial">Moderate</span></td>
+          <td><span class="tag no">Weak</span></td>
+        </tr>
+        <tr>
+          <td>Follows complex multi-part instructions</td>
+          <td><span class="tag yes">Excellent</span></td>
+          <td><span class="tag yes">Good</span></td>
+          <td><span class="tag partial">Moderate</span></td>
+          <td><span class="tag no">Often fails</span></td>
+        </tr>
+        <tr>
+          <td>Writing tone & voice quality</td>
+          <td><span class="tag yes">Excellent</span></td>
+          <td><span class="tag yes">Good</span></td>
+          <td><span class="tag partial">Average</span></td>
+          <td><span class="tag no">Robotic</span></td>
+        </tr>
+        <tr>
+          <td>Safety without over-refusing</td>
+          <td><span class="tag yes">Balanced</span></td>
+          <td><span class="tag partial">Sometimes over-refuses</span></td>
+          <td><span class="tag partial">Variable</span></td>
+          <td><span class="tag no">Inconsistent</span></td>
+        </tr>
+        <tr>
+          <td>Ethical reasoning & transparency</td>
+          <td><span class="tag yes">Core design goal</span></td>
+          <td><span class="tag partial">Good effort</span></td>
+          <td><span class="tag partial">Developing</span></td>
+          <td><span class="tag no">Minimal</span></td>
+        </tr>
+        <tr>
+          <td>Code + analysis + creativity combined</td>
+          <td><span class="tag yes">Strong all-round</span></td>
+          <td><span class="tag yes">Strong all-round</span></td>
+          <td><span class="tag partial">Code-focused</span></td>
+          <td><span class="tag no">Specialised only</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- CLOSING -->
+<div class="closing">
+  <h2>The Bottom Line</h2>
+  <p>Claude isn't better at everything — but it was built differently: to be genuinely helpful, deeply honest, and reliably safe. That combination is rare, and it shows in every conversation.</p>
+  <div class="closing-badge">Made by Anthropic · Built to be Trustworthy</div>
+</div>
+
+<script>
+  function toggleCard(card) {
+    card.classList.toggle('open');
+    const toggle = card.querySelector('.card-toggle');
+    toggle.textContent = card.classList.contains('open') ? 'Hide Example' : 'See Example';
+  }
+
+  // Scroll-reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.anim, .section-tag, .section h2, .section-intro, .card, .compare-table').forEach(el => {
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
